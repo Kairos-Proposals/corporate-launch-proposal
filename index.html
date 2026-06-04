@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>コーポレートサイト制作提案 | Kairos</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f9fb;
+    --white: #ffffff;
+    --navy: #0d1b2a;
+    --navy2: #1b2d42;
+    --accent: #2563eb;
+    --accent-light: #eff6ff;
+    --accent-pale: #f8faff;
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.7; overflow-x: hidden; }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    padding: 56px 48px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 70%);
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), #93c5fd);
+  }
+
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: end;
+    padding-bottom: 56px;
+    position: relative;
+  }
+
+  .header-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: #93c5fd;
+    margin-bottom: 16px;
+  }
+
+  header h1 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+
+  header h1 span { color: #93c5fd; }
+
+  .header-sub {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    max-width: 460px;
+    line-height: 1.8;
+  }
+
+  .header-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 160px;
+  }
+
+  .hstat {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 14px 20px;
+    text-align: right;
+  }
+
+  .hstat-num {
+    font-family: var(--mono);
+    font-size: 1.1rem;
+    color: #93c5fd;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .hstat-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 3px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 56px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .card-head {
+    padding: 22px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .card-step {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 3px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.1em;
+  }
+
+  .card-head h2 { font-size: 1rem; font-weight: 700; }
+  .card-body { padding: 32px; }
+
+  /* ── PAGES ── */
+  .pages-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .page-chip {
+    background: var(--accent-pale);
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 14px 8px;
+    text-align: center;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .page-chip:hover { border-color: var(--accent); background: var(--accent-light); }
+
+  .page-chip-n {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--accent);
+    margin-bottom: 5px;
+    letter-spacing: 0.1em;
+  }
+
+  .page-chip-name { font-size: 0.75rem; font-weight: 600; line-height: 1.4; }
+
+  .feature-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .ftag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  .ftag::before { content: '✓'; font-size: 10px; }
+
+  /* ── STRENGTH ── */
+  .str-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .str-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .str-card:hover { border-color: #93c5fd; transform: translateY(-2px); }
+
+  .str-icon { font-size: 24px; margin-bottom: 10px; display: block; }
+  .str-card h4 { font-size: 0.875rem; font-weight: 700; margin-bottom: 6px; }
+  .str-card p { font-size: 0.775rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── FLOW ── */
+  .flow-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .flow-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    transition: border-color 0.2s;
+  }
+
+  .flow-card:hover { border-color: #93c5fd; }
+
+  .flow-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .flow-num {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #fff;
+  }
+
+  .flow-day {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 2px 10px;
+    border-radius: 100px;
+  }
+
+  .flow-card h3 { font-size: 0.875rem; font-weight: 700; margin-bottom: 6px; }
+  .flow-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.7; margin-bottom: 10px; }
+
+  .checklist { display: flex; flex-direction: column; gap: 5px; }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.775rem;
+  }
+
+  .check-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+
+  /* ── SEO ── */
+  .seo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .seo-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .seo-card:hover { border-color: #93c5fd; transform: translateY(-2px); }
+
+  .seo-icon { font-size: 22px; margin-bottom: 10px; display: block; }
+  .seo-card h4 { font-size: 0.875rem; font-weight: 700; margin-bottom: 8px; }
+
+  .seo-items { display: flex; flex-direction: column; gap: 4px; }
+
+  .seo-item {
+    font-size: 0.775rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .seo-item::before { content: '→'; font-size: 10px; color: var(--accent); }
+
+  /* ── ESTIMATE ── */
+  .est-wrap {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .est-price-box {
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 28px 24px;
+    text-align: center;
+    min-width: 190px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .est-price-box::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(37,99,235,0.25) 0%, transparent 70%);
+  }
+
+  .est-price-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .est-price {
+    font-family: var(--mono);
+    font-size: 2rem;
+    color: #93c5fd;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    position: relative;
+    margin-bottom: 4px;
+  }
+
+  .est-price-sub {
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    position: relative;
+  }
+
+  .est-right { display: flex; flex-direction: column; gap: 10px; }
+
+  .est-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--bg);
+    border-radius: 8px;
+    gap: 16px;
+  }
+
+  .est-row-label { color: var(--muted); font-size: 0.8rem; }
+  .est-row-val { font-weight: 700; font-family: var(--mono); font-size: 0.85rem; }
+
+  .est-includes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+  .inc-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  .inc-tag::before { content: '✓'; font-size: 9px; }
+
+  /* ── CLOSING ── */
+  .closing {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .closing::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(37,99,235,0.15) 0%, transparent 60%);
+  }
+
+  .closing h2 { font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 10px; position: relative; }
+  .closing p { font-size: 0.875rem; color: rgba(255,255,255,0.45); margin-bottom: 24px; position: relative; line-height: 1.9; }
+  .closing-sig { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: 0.15em; position: relative; }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--mono);
+    letter-spacing: 0.1em;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 768px) {
+    header { padding: 40px 24px 0; }
+    .header-inner { grid-template-columns: 1fr; padding-bottom: 40px; }
+    .header-stats { flex-direction: row; }
+    .hstat { flex: 1; text-align: center; }
+    main { padding: 40px 24px; }
+    .pages-grid { grid-template-columns: repeat(2, 1fr); }
+    .str-grid, .seo-grid { grid-template-columns: 1fr; }
+    .flow-wrap { grid-template-columns: 1fr; }
+    .est-wrap { grid-template-columns: 1fr; }
+    .card-body { padding: 24px; }
+    .closing { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="header-eyebrow">KAIROS PROPOSAL · 2026.06.04</div>
+      <h1>コーポレートサイト<br><span>制作提案書</span></h1>
+      <p class="header-sub">新規設立 × 10ページ構成<br>シンプル・スタイリッシュ・SEO対応済み</p>
+    </div>
+    <div class="header-stats">
+      <div class="hstat">
+        <div class="hstat-num">¥165,000</div>
+        <div class="hstat-label">税込お見積もり</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num">3〜4weeks</div>
+        <div class="hstat-label">想定納期</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num">10pages</div>
+        <div class="hstat-label">ページ構成</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 01 SCOPE -->
+  <div class="card">
+    <div class="card-head">
+      <span class="card-step">01</span>
+      <h2>対応スコープ・ページ構成</h2>
+    </div>
+    <div class="card-body">
+      <div class="pages-grid">
+        <div class="page-chip"><div class="page-chip-n">P01</div><div class="page-chip-name">TOP</div></div>
+        <div class="page-chip"><div class="page-chip-n">P02</div><div class="page-chip-name">会社概要</div></div>
+        <div class="page-chip"><div class="page-chip-n">P03</div><div class="page-chip-name">代表挨拶</div></div>
+        <div class="page-chip"><div class="page-chip-n">P04</div><div class="page-chip-name">事業内容</div></div>
+        <div class="page-chip"><div class="page-chip-n">P05</div><div class="page-chip-name">サービス詳細</div></div>
+        <div class="page-chip"><div class="page-chip-n">P06</div><div class="page-chip-name">実績・事例</div></div>
+        <div class="page-chip"><div class="page-chip-n">P07</div><div class="page-chip-name">採用情報</div></div>
+        <div class="page-chip"><div class="page-chip-n">P08</div><div class="page-chip-name">ニュース</div></div>
+        <div class="page-chip"><div class="page-chip-n">P09</div><div class="page-chip-name">お問い合わせ</div></div>
+        <div class="page-chip"><div class="page-chip-n">P10</div><div class="page-chip-name">プライバシー等</div></div>
+      </div>
+      <div class="feature-tags">
+        <span class="ftag">デザイン制作</span>
+        <span class="ftag">コーディング</span>
+        <span class="ftag">レスポンシブ対応</span>
+        <span class="ftag">SEO内部対策</span>
+        <span class="ftag">お問い合わせフォーム</span>
+        <span class="ftag">公開・サーバーアップ</span>
+        <span class="ftag">更新しやすい設計</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 STRENGTH -->
+  <div class="card">
+    <div class="card-head">
+      <span class="card-step">02</span>
+      <h2>創業サイトで意識する3つのこと</h2>
+    </div>
+    <div class="card-body">
+      <div class="str-grid">
+        <div class="str-card">
+          <span class="str-icon">🏢</span>
+          <h4>「信頼性」を伝える設計</h4>
+          <p>新規設立の会社こそ、サイトが最初の営業ツールになります。事業内容・強み・代表の想いが伝わる構成を、ワイヤーをもとに丁寧に設計します。</p>
+        </div>
+        <div class="str-card">
+          <span class="str-icon">✦</span>
+          <h4>シンプル × スタイリッシュ</h4>
+          <p>20〜40代ビジネス層に向けた、余白を活かしたフラットデザイン。過剰な装飾を排し、情報が整理されて見やすい仕上がりを目指します。</p>
+        </div>
+        <div class="str-card">
+          <span class="str-icon">🔧</span>
+          <h4>素材支給でスムーズに進行</h4>
+          <p>ワイヤー・画像・文章がすべて揃っているため、制作に集中できます。支給素材の内容に応じてより良い見せ方も積極的にご提案します。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 FLOW -->
+  <div class="card">
+    <div class="card-head">
+      <span class="card-step">03</span>
+      <h2>受注後の進行フロー</h2>
+    </div>
+    <div class="card-body">
+      <div class="flow-wrap">
+        <div class="flow-card">
+          <div class="flow-top">
+            <div class="flow-num">01</div>
+            <div class="flow-day">DAY 1〜3</div>
+          </div>
+          <h3>素材確認・方向性すり合わせ</h3>
+          <p>ワイヤー・画像・文章を確認し、デザインの方向性・ページ優先順位を確定します。</p>
+          <div class="checklist">
+            <div class="check-item"><span class="check-dot">✓</span>ワイヤー・素材データ受け取り</div>
+            <div class="check-item"><span class="check-dot">✓</span>デザイントーン・配色確認</div>
+            <div class="check-item"><span class="check-dot">✓</span>サーバー・ドメイン情報受け取り</div>
+          </div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-top">
+            <div class="flow-num">02</div>
+            <div class="flow-day">DAY 4〜12</div>
+          </div>
+          <h3>デザイン制作・確認</h3>
+          <p>TOPページを先行提出し、方向性を確認後に残ページへ展開します。</p>
+          <div class="checklist">
+            <div class="check-item"><span class="check-dot">✓</span>TOPデザイン先行提出</div>
+            <div class="check-item"><span class="check-dot">✓</span>フィードバック反映</div>
+            <div class="check-item"><span class="check-dot">✓</span>全10ページデザイン完成</div>
+          </div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-top">
+            <div class="flow-num">03</div>
+            <div class="flow-day">DAY 13〜22</div>
+          </div>
+          <h3>コーディング・SEO実装</h3>
+          <p>全ページをコーディング。レスポンシブ対応・SEO内部対策・フォーム実装まで対応します。</p>
+          <div class="checklist">
+            <div class="check-item"><span class="check-dot">✓</span>全10ページコーディング</div>
+            <div class="check-item"><span class="check-dot">✓</span>レスポンシブ対応</div>
+            <div class="check-item"><span class="check-dot">✓</span>SEO・OGP設定</div>
+          </div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-top">
+            <div class="flow-num">04</div>
+            <div class="flow-day">DAY 23〜28</div>
+          </div>
+          <h3>確認・修正・公開</h3>
+          <p>表示テスト後にフィードバックを反映。本番サーバーへの公開作業まで対応します。</p>
+          <div class="checklist">
+            <div class="check-item"><span class="check-dot">✓</span>PC / SP 表示テスト</div>
+            <div class="check-item"><span class="check-dot">✓</span>修正対応（3回まで含む）</div>
+            <div class="check-item"><span class="check-dot">✓</span>本番サーバー公開</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 SEO -->
+  <div class="card">
+    <div class="card-head">
+      <span class="card-step">04</span>
+      <h2>SEO・技術対応の範囲</h2>
+    </div>
+    <div class="card-body">
+      <div class="seo-grid">
+        <div class="seo-card">
+          <span class="seo-icon">🔍</span>
+          <h4>SEO内部対策</h4>
+          <div class="seo-items">
+            <div class="seo-item">タイトル・メタディスクリプション設定</div>
+            <div class="seo-item">見出し構造最適化（H1〜H3）</div>
+            <div class="seo-item">内部リンク設計</div>
+            <div class="seo-item">SEOプラグイン設定</div>
+          </div>
+        </div>
+        <div class="seo-card">
+          <span class="seo-icon">📱</span>
+          <h4>表示速度・レスポンシブ</h4>
+          <div class="seo-items">
+            <div class="seo-item">全ページレスポンシブ対応</div>
+            <div class="seo-item">画像圧縮・最適化</div>
+            <div class="seo-item">表示速度改善</div>
+            <div class="seo-item">モバイルフレンドリー対応</div>
+          </div>
+        </div>
+        <div class="seo-card">
+          <span class="seo-icon">🔗</span>
+          <h4>OGP・SNS設定</h4>
+          <div class="seo-items">
+            <div class="seo-item">OGPタグ全ページ設定</div>
+            <div class="seo-item">SNSシェア表示確認</div>
+            <div class="seo-item">ファビコン・サイトアイコン</div>
+            <div class="seo-item">Google Analytics導入</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 ESTIMATE -->
+  <div class="card">
+    <div class="card-head">
+      <span class="card-step">05</span>
+      <h2>お見積もり</h2>
+    </div>
+    <div class="card-body">
+      <div class="est-wrap">
+        <div class="est-price-box">
+          <div class="est-price-label">コーポレートサイト 全10ページ</div>
+          <div class="est-price">¥165,000</div>
+          <div class="est-price-sub">税込 / 全工程一式</div>
+        </div>
+        <div class="est-right">
+          <div class="est-row">
+            <span class="est-row-label">想定納期</span>
+            <span class="est-row-val">約3〜4週間</span>
+          </div>
+          <div class="est-row">
+            <span class="est-row-label">ページ数</span>
+            <span class="est-row-val">全10ページ</span>
+          </div>
+          <div class="est-row">
+            <span class="est-row-label">修正回数（含む）</span>
+            <span class="est-row-val">3回まで</span>
+          </div>
+          <div class="est-row">
+            <span class="est-row-label">公開後サポート</span>
+            <span class="est-row-val">1週間無償</span>
+          </div>
+          <div class="est-includes">
+            <span class="inc-tag">デザイン制作</span>
+            <span class="inc-tag">コーディング</span>
+            <span class="inc-tag">レスポンシブ対応</span>
+            <span class="inc-tag">SEO内部対策</span>
+            <span class="inc-tag">OGP設定</span>
+            <span class="inc-tag">フォーム設置</span>
+            <span class="inc-tag">サーバー公開</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <h2>創業の第一歩を、<br>信頼感のあるサイトで飾りましょう</h2>
+    <p>ワイヤー・画像・文章が揃っているからこそ、デザインと実装の品質に全力を注げます。<br>公開後の運用・更新も考慮した構成でお届けします。</p>
+    <div class="closing-sig">KAIROS · 渋谷 · CROWDWORKS</div>
+  </div>
+
+</main>
+
+<footer>KAIROS · WEB PRODUCTION TEAM · 2026</footer>
+
+</body>
+</html>
